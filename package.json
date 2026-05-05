@@ -1,0 +1,36 @@
+{
+  "name": "@ono-bio/agents-skill",
+  "version": "1.0.0",
+  "description": "Portable Agent Skills bundle that teaches MCP-compatible agents how to use the Ono Health MCP server effectively.",
+  "license": "MIT",
+  "author": "Ono Health",
+  "homepage": "https://ono.bio/agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ono-bio/agents-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ono-bio/agents-skill/issues"
+  },
+  "bin": {
+    "ono-skill": "bin/ono-skill"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "plugins",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "agent",
+    "claude",
+    "mcp",
+    "ono",
+    "health",
+    "skill"
+  ],
+  "engines": {
+    "node": ">=16"
+  }
+}

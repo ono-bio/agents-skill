@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+// Thin wrapper that invokes scripts/install.sh from the package's own
+// install. We resolve the script via the package directory so users
+// running `npx @ono-bio/agents-skill install` get the version that
+// matches the published bundle, not whatever's in their cwd.
+
+const { spawnSync } = require('child_process');
+const path = require('path');
+const fs = require('fs');
+
+function printHelp() {
+  process.stdout.write(`Usage: ono-skill <command>
+
+Commands:
+  install     Detect supported agents and install the use-ono skill into each.
+  help        Show this message.
+
+After install, authorize your agent against https://ono.bio/mcp.
+Manage scopes / revoke at https://ono.bio/settings/agents.
+`);
+}
+
+const command = process.argv[2] || 'help';
+
+if (command === 'help' || command === '-h' || command === '--help') {
+  printHelp();
+  process.exit(0);
+}
+
+if (command !== 'install') {
+  console.error(`Unknown command: ${command}\n`);
+  printHelp();
+  process.exit(1);
+}
+
+const scriptPath = path.join(__dirname, '..', 'scripts', 'install.sh');
+
+if (!fs.existsSync(scriptPath)) {
+  console.error(`install.sh not found at ${scriptPath}`);
+  process.exit(1);
+}
+
+const result = spawnSync('bash', [scriptPath], { stdio: 'inherit' });
+process.exit(result.status === null ? 1 : result.status);

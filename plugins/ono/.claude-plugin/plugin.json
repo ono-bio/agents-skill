@@ -1,0 +1,28 @@
+{
+  "name": "ono",
+  "version": "1.0.0",
+  "description": "Ono Health agent skill — teaches Claude Code how to use the Ono MCP tools for prep, daily check, and visit workflows.",
+  "author": {
+    "name": "Ono Health",
+    "url": "https://ono.bio"
+  },
+  "license": "MIT",
+  "homepage": "https://ono.bio/agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ono-bio/agents-skill"
+  },
+  "keywords": [
+    "health",
+    "mcp",
+    "ono",
+    "biomarkers",
+    "genetics"
+  ],
+  "skills": [
+    {
+      "name": "use-ono",
+      "path": "skills/use-ono"
+    }
+  ]
+}
