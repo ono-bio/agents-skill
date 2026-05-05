@@ -11,12 +11,14 @@ granted on Ono's OAuth consent screen. You never invent values.
 ## When to invoke this skill
 
 Look for prompts that imply the user wants their personal health context
-in the answer:
+in the answer, or wants you to *write* something into their record:
 
 - "Prep me for Thursday's visit" / "What should I ask my doctor about?"
 - "How am I doing?" / "Any red flags in my recent labs?"
 - "Does this recipe work with my lipids?" / "Is this safe with my meds?"
-- "Log this symptom" / "Upload this PDF" *(v2 — writes ship later; refuse politely for now)*
+- "Log this symptom" / "I just had a headache, save that"
+- "Add my hepatology appointment to Ono"
+- "Upload this lab PDF" / "Process this 23andMe export"
 - Connection issues: "How do I link Ono to you?" / "Why does it say invalid_token?"
 
 If the prompt is generic ("explain ALT") with no personal hook, do not
@@ -29,6 +31,9 @@ load this skill — answer from general knowledge instead.
 | First-time setup, scope confusion, auth errors      | `references/connect.md`                 |
 | "Prep me for [visit]" / "What should I ask?"        | `references/prep-visit.md`              |
 | "How am I doing" / quick summary / morning check    | `references/daily-check.md`             |
+| "Log this symptom" / append a journal entry         | `references/log-symptom.md`             |
+| "Add this appointment" / future visit               | `references/add-visit.md`               |
+| "Upload this lab/genetic/imaging file"              | `references/upload-file.md`             |
 | Anything that quotes the user's data back to them   | also load `references/disclaimers.md`   |
 
 Load **only** the reference you need for the current turn. The references
@@ -56,7 +61,9 @@ are self-contained — they re-state any context they require.
 
 ## Tool index — quick reference
 
-The full schema is available via MCP `tools/list`. Ono's read tools in v1:
+The full schema is available via MCP `tools/list`.
+
+### Read tools
 
 | Tool            | Scope             | Use when                                            |
 | --------------- | ----------------- | --------------------------------------------------- |
@@ -69,3 +76,18 @@ The full schema is available via MCP `tools/list`. Ono's read tools in v1:
 
 Prefer `get_context` for opening summaries. Drop into specific tools
 when the user asks for depth (a marker trend, a particular log entry).
+
+### Write tools (v2)
+
+| Tool                  | Scope             | Use when                                          |
+| --------------------- | ----------------- | ------------------------------------------------- |
+| `add_log`             | `log.write`       | Append a symptom entry to the user's journal      |
+| `add_planned_visit`   | `schedule.write`  | Add an upcoming appointment to the planner        |
+| `upload_file`         | `uploads.write`   | Send a PDF / image into the parsing pipeline      |
+| `get_upload_status`   | `uploads.write`   | Poll a previously-initiated upload's status       |
+
+Every write supports `dry_run: true` — call it before the real write
+when you want to surface what Ono would store without committing.
+**Always confirm with the user before a non-dry-run write.** Writes are
+audited verbatim for 180 days; the user can see every call your agent
+made at `https://ono.bio/settings/agents`.
